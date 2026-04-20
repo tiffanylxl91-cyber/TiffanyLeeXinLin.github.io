@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiffany Lee | Warm Profile</title>
+  <style>
+    :root {
+      --bg: #f7efe8;
+      --surface: #fffaf6;
+      --card: #ffffff;
+      --text: #3f2d24;
+      --muted: #7a6255;
+      --accent: #c96f4a;
+      --accent-dark: #9e4f30;
+      --accent-soft: #f4d7c8;
+      --border: #ead8cc;
+      --shadow: 0 12px 30px rgba(118, 70, 43, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #f3e5da 0%, #f7efe8 180px, #f7efe8 100%);
+      color: var(--text);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 250, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), #e1a07f);
+      color: white;
+      font-size: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .top-nav {
+      display: flex;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 28px auto;
+      padding: 0 20px 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-cover {
+      height: 180px;
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,0.45), transparent 30%),
+        linear-gradient(135deg, #c96f4a 0%, #d98a67 45%, #f1c8a8 100%);
+    }
+
+    .hero-body {
+      padding: 0 28px 28px;
+      position: relative;
+    }
+
+    .avatar {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      border: 6px solid #fffaf6;
+      background: linear-gradient(135deg, #f5d5c3, #cf7d58);
+      color: white;
+      font-size: 42px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-top: -64px;
+      box-shadow: 0 10px 24px rgba(102, 58, 33, 0.18);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: start;
+      margin-top: 16px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      line-height: 1.15;
+    }
+
+    .headline {
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .subtext,
+    .meta,
+    .list-muted,
+    .sidebar-text {
+      color: var(--muted);
+    }
+
+    .meta {
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: white;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent-dark);
+      border-color: var(--accent-soft);
+    }
+
+    .btn-secondary:hover {
+      background: #fff2ea;
+      border-color: #e8b89e;
+    }
+
+    .section {
+      padding: 24px 28px;
+    }
+
+    .section + .section {
+      border-top: 1px solid #f1e2d8;
+    }
+
+    .section h2 {
+      margin: 0 0 16px;
+      font-size: 1.28rem;
+    }
+
+    .about {
+      line-height: 1.7;
+      color: #533b30;
+    }
+
+    .experience-item,
+    .education-item,
+    .skill-item {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+    }
+
+    .experience-item + .experience-item,
+    .education-item + .education-item,
+    .skill-item + .skill-item {
+      border-top: 1px solid #f3e4d9;
+    }
+
+    .icon-box {
+      flex: 0 0 52px;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: #f9e6db;
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    .item-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .item-subtitle {
+      margin: 4px 0;
+      color: #6c5446;
+      font-weight: 600;
+    }
+
+    .item-meta {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      background: #fff3eb;
+      color: var(--accent-dark);
+      border: 1px solid #f0d2c0;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .sidebar-card {
+      padding: 22px;
+    }
+
+    .sidebar-card h3 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, #fff4ec, #fffaf6);
+      border: 1px solid #f1ddd0;
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .stats {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 8px 20px 20px;
+    }
+
+    @media (max-width: 920px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-nav { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner,
+      .page,
+      .section,
+      .hero-body { padding-left: 16px; padding-right: 16px; }
+      .avatar { width: 108px; height: 108px; font-size: 34px; }
+      h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">TL</div>
+        <div>Warm Profile</div>
+      </div>
+      <nav class="top-nav">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section>
+      <article class="card">
+        <div class="hero-cover"></div>
+        <div class="hero-body">
+          <div class="avatar">TL</div>
+          <div class="hero-grid">
+            <div>
+              <h1>Tiffany Lee</h1>
+              <div class="headline">Professional profile showcase with a warm, modern LinkedIn-inspired layout</div>
+              <div class="meta">
+                Singapore · Open to meaningful opportunities · 500+ connections
+              </div>
+              <div class="actions">
+                <button class="btn">Connect</button>
+                <button class="btn btn-secondary">Message</button>
+              </div>
+            </div>
+            <div class="highlight-box">
+              <div class="subtext"><strong>Focus Areas</strong></div>
+              <div class="list-muted" style="margin-top:8px; line-height:1.7;">
+                Profile branding<br>
+                Professional storytelling<br>
+                Clean portfolio presentation
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="about" style="margin-top: 24px;">
+        <div class="section">
+          <h2>About</h2>
+          <div class="about">
+            This standalone HTML page is styled with inspiration from a LinkedIn public profile layout, but reworked with warm earth tones, softer contrast, and a more welcoming visual feel. You can replace this paragraph with your real professional summary, achievements, personal brand statement, or portfolio introduction.
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="experience" style="margin-top: 24px;">
+        <div class="section">
+          <h2>Experience</h2>
+          <div class="experience-item">
+            <div class="icon-box">01</div>
+            <div>
+              <p class="item-title">Senior Support / Operations Role</p>
+              <div class="item-subtitle">Company Name</div>
+              <div class="item-meta">2023 – Present · Singapore</div>
+              <div class="about">Led operational support, stakeholder communication, and issue coordination across business and technical teams while maintaining service quality and process clarity.</div>
+            </div>
+          </div>
+          <div class="experience-item">
+            <div class="icon-box">02</div>
+            <div>
+              <p class="item-title">Project / Client Coordination</p>
+              <div class="item-subtitle">Previous Organization</div>
+              <div class="item-meta">2020 – 2023</div>
+              <div class="about">Handled cross-team follow-up, tracked incidents, supported deployment communication, and improved documentation for smoother handover and troubleshooting workflows.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="education" style="margin-top: 24px;">
+        <div class="section">
+          <h2>Education</h2>
+          <div class="education-item">
+            <div class="icon-box">ED</div>
+            <div>
+              <p class="item-title">Qualification / Degree Title</p>
+              <div class="item-subtitle">Institution Name</div>
+              <div class="item-meta">Add your graduation year or study period here</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="skills" style="margin-top: 24px;">
+        <div class="section">
+          <h2>Skills</h2>
+          <div class="tag-row">
+            <span class="tag">Stakeholder Communication</span>
+            <span class="tag">Incident Coordination</span>
+            <span class="tag">Documentation</span>
+            <span class="tag">Client Support</span>
+            <span class="tag">Process Improvement</span>
+            <span class="tag">Reporting</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <aside>
+      <article class="card sidebar-card">
+        <h3>Profile Snapshot</h3>
+        <div class="sidebar-text">A warm redesign of a professional profile page, suitable for a portfolio, personal website, or resume landing page.</div>
+        <div class="stats">
+          <div class="stat-row"><span>Theme</span><strong>Warm Earth</strong></div>
+          <div class="stat-row"><span>Layout</span><strong>Profile Style</strong></div>
+          <div class="stat-row"><span>Format</span><strong>Single HTML</strong></div>
+        </div>
+      </article>
+
+      <article class="card sidebar-card" style="margin-top: 20px;">
+        <h3>Next Edits</h3>
+        <div class="sidebar-text" style="line-height: 1.8;">
+          Replace placeholder text with your actual summary, roles, and education.<br>
+          Add a real profile image if you want a more personal look.<br>
+          Link buttons to your email, resume, or portfolio.
+        </div>
+      </article>
+    </aside>
+  </main>
+
+  <div class="footer-note">LinkedIn blocks direct page fetching here, so this is a custom LinkedIn-inspired warm-tone profile page rather than a pixel-perfect copy.</div>
+</body>
+</html>
